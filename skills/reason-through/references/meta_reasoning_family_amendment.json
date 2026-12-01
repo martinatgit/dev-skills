@@ -1,0 +1,439 @@
+{
+  "amendment_id": "meta_reasoning_family_v1",
+  "title": "Amendment — Meta-Reasoning Family",
+  "status": "proposed",
+  "purpose": "Adds a dedicated family for reasoning about reasoning itself: choosing methods, monitoring cognition, stepping back from local details, validating conclusions, and coordinating strategies across modes and time.",
+  "integration_notes": {
+    "recommended_parent_category": "meta_reasoning",
+    "why_this_family_matters": [
+      "Many professional failures come from using the wrong reasoning mode, overcommitting too early, or failing to re-evaluate assumptions.",
+      "Professionals often need to step outside the object-level problem and reason about process quality, confidence, blind spots, and strategy fit.",
+      "This family acts as a control layer for deciding when to analyze, test, verify, simplify, escalate, or switch modes."
+    ],
+    "diagnostic_trigger": "Use this family when the task is partly or mainly about evaluating the quality of reasoning, selecting or switching strategies, checking assumptions, validating outputs, managing uncertainty about method, or re-framing the problem from a higher level."
+  },
+  "family": {
+    "id": "meta_reasoning_expanded",
+    "name": "Meta-Reasoning",
+    "description": "Reasoning modes for governing, auditing, adapting, and improving reasoning itself. This includes self-monitoring, introspection, verification, validation, strategy selection, stepping back to see the larger structure, and maintaining alignment between methods and goals.",
+    "reasoning_modes": [
+      {
+        "name": "Method selection reasoning",
+        "diagnostic_description": "Use this when the main issue is deciding whether the problem should be approached as deduction, diagnosis, optimization, interpretation, negotiation, experimentation, or some other reasoning mode.",
+        "semantic_concepts": [
+          "problem type",
+          "method",
+          "fit",
+          "task structure",
+          "choice of approach"
+        ],
+        "semantic_relationships": [
+          "problem type -> suggests -> method",
+          "method -> fits -> task structure",
+          "choice of approach -> shapes -> downstream reasoning"
+        ]
+      },
+      {
+        "name": "Strategy selection reasoning",
+        "diagnostic_description": "Use this when multiple valid approaches exist and the question is which high-level strategy is most likely to work under current constraints, stakes, and timing.",
+        "semantic_concepts": [
+          "strategy",
+          "constraint",
+          "stakes",
+          "timing",
+          "success condition"
+        ],
+        "semantic_relationships": [
+          "constraint -> limits -> strategy",
+          "stakes -> influence -> strategy",
+          "strategy -> targets -> success condition"
+        ]
+      },
+      {
+        "name": "Mode-switching reasoning",
+        "diagnostic_description": "Use this when progress requires intentionally moving from one reasoning mode to another, such as from exploration to proof, diagnosis to intervention, or interpretation to negotiation.",
+        "semantic_concepts": [
+          "reasoning mode",
+          "transition",
+          "task stage",
+          "workflow",
+          "pivot"
+        ],
+        "semantic_relationships": [
+          "task stage -> calls_for -> reasoning mode",
+          "pivot -> shifts_to -> reasoning mode",
+          "transition -> reorganizes -> workflow"
+        ]
+      },
+      {
+        "name": "Reframing reasoning",
+        "diagnostic_description": "Use this when the current framing is blocking progress and the higher-value move is to redefine the question, the objective, the constraints, or the level of abstraction.",
+        "semantic_concepts": [
+          "frame",
+          "problem definition",
+          "objective",
+          "constraint",
+          "level of abstraction"
+        ],
+        "semantic_relationships": [
+          "frame -> defines -> problem definition",
+          "reframing -> changes -> objective",
+          "level of abstraction -> changes -> visible options"
+        ]
+      },
+      {
+        "name": "Big-picture reasoning",
+        "diagnostic_description": "Use this when local details are obscuring system-level structure, long-term consequences, stakeholder interactions, or the broader strategic context.",
+        "semantic_concepts": [
+          "system",
+          "context",
+          "stakeholder",
+          "long-term consequence",
+          "global structure"
+        ],
+        "semantic_relationships": [
+          "local detail -> fits_within -> global structure",
+          "stakeholder -> participates_in -> system",
+          "decision -> has -> long-term consequence"
+        ]
+      },
+      {
+        "name": "Step-back reasoning",
+        "diagnostic_description": "Use this when the immediate line of attack may be too narrow, too reactive, or too assumption-bound, and a deliberate pause is needed to re-evaluate the overall situation.",
+        "semantic_concepts": [
+          "pause",
+          "distance",
+          "context",
+          "re-evaluation",
+          "perspective"
+        ],
+        "semantic_relationships": [
+          "pause -> enables -> re-evaluation",
+          "distance -> improves -> perspective",
+          "perspective -> updates -> context understanding"
+        ]
+      },
+      {
+        "name": "Assumption-audit reasoning",
+        "diagnostic_description": "Use this when the reasoning may rest on hidden premises, inherited defaults, or untested assumptions that need to be surfaced and checked.",
+        "semantic_concepts": [
+          "assumption",
+          "premise",
+          "default",
+          "hidden dependency",
+          "audit"
+        ],
+        "semantic_relationships": [
+          "assumption -> supports -> inference",
+          "audit -> exposes -> hidden dependency",
+          "failed assumption -> weakens -> conclusion"
+        ]
+      },
+      {
+        "name": "Blind-spot detection reasoning",
+        "diagnostic_description": "Use this when you suspect something important is being overlooked, such as missing stakeholders, unasked questions, neglected evidence, or excluded alternatives.",
+        "semantic_concepts": [
+          "blind spot",
+          "missing evidence",
+          "excluded alternative",
+          "stakeholder",
+          "oversight"
+        ],
+        "semantic_relationships": [
+          "blind spot -> hides -> relevant factor",
+          "oversight -> omits -> stakeholder",
+          "missing evidence -> limits -> confidence"
+        ]
+      },
+      {
+        "name": "Self-monitoring reasoning",
+        "diagnostic_description": "Use this when the thinker must monitor their own confidence, bias, fatigue, overfitting, emotional state, or tunnel vision during reasoning.",
+        "semantic_concepts": [
+          "confidence",
+          "bias",
+          "fatigue",
+          "tunnel vision",
+          "self-monitoring"
+        ],
+        "semantic_relationships": [
+          "bias -> distorts -> judgment",
+          "fatigue -> degrades -> reasoning quality",
+          "self-monitoring -> corrects -> drift"
+        ]
+      },
+      {
+        "name": "Introspective reasoning",
+        "diagnostic_description": "Use this when the task depends on examining one's own motives, beliefs, intuitions, goals, or internal conflict as part of the reasoning process.",
+        "semantic_concepts": [
+          "motive",
+          "belief",
+          "intuition",
+          "goal",
+          "internal conflict"
+        ],
+        "semantic_relationships": [
+          "motive -> influences -> judgment",
+          "intuition -> guides -> hypothesis",
+          "internal conflict -> complicates -> decision"
+        ]
+      },
+      {
+        "name": "Epistemic humility reasoning",
+        "diagnostic_description": "Use this when the right move is to recognize limits of knowledge, avoid overclaiming, preserve uncertainty, or keep multiple possibilities live.",
+        "semantic_concepts": [
+          "uncertainty",
+          "knowledge limit",
+          "overclaim",
+          "openness",
+          "ambiguity"
+        ],
+        "semantic_relationships": [
+          "knowledge limit -> constrains -> claim strength",
+          "uncertainty -> justifies -> openness",
+          "overclaim -> exceeds -> evidence"
+        ]
+      },
+      {
+        "name": "Confidence calibration reasoning",
+        "diagnostic_description": "Use this when the issue is whether confidence is too high, too low, or appropriately matched to evidence quality and track record.",
+        "semantic_concepts": [
+          "confidence",
+          "evidence quality",
+          "track record",
+          "calibration",
+          "overconfidence"
+        ],
+        "semantic_relationships": [
+          "evidence quality -> should_match -> confidence",
+          "track record -> informs -> calibration",
+          "overconfidence -> exceeds -> warranted certainty"
+        ]
+      },
+      {
+        "name": "Verification reasoning",
+        "diagnostic_description": "Use this when the key question is whether the reasoning or solution correctly follows the intended rules, specifications, derivations, or internal logic.",
+        "semantic_concepts": [
+          "specification",
+          "derivation",
+          "consistency",
+          "proof obligation",
+          "correctness"
+        ],
+        "semantic_relationships": [
+          "solution -> satisfies -> specification",
+          "derivation -> preserves -> correctness",
+          "consistency check -> verifies -> internal logic"
+        ]
+      },
+      {
+        "name": "Validation reasoning",
+        "diagnostic_description": "Use this when the key question is whether the right problem is being solved, whether the result works in the real world, or whether it actually meets stakeholder needs.",
+        "semantic_concepts": [
+          "real-world fit",
+          "goal",
+          "stakeholder need",
+          "use case",
+          "external validity"
+        ],
+        "semantic_relationships": [
+          "result -> meets -> stakeholder need",
+          "goal -> defines -> validation target",
+          "use case -> tests -> real-world fit"
+        ]
+      },
+      {
+        "name": "Cross-check reasoning",
+        "diagnostic_description": "Use this when a conclusion should be tested by comparing it against an independent method, second representation, alternate source, or sanity check.",
+        "semantic_concepts": [
+          "independent method",
+          "alternate source",
+          "sanity check",
+          "consilience",
+          "cross-check"
+        ],
+        "semantic_relationships": [
+          "cross-check -> compares_with -> independent method",
+          "alternate source -> corroborates -> conclusion",
+          "sanity check -> tests -> plausibility"
+        ]
+      },
+      {
+        "name": "Error-detection reasoning",
+        "diagnostic_description": "Use this when the main goal is to actively search for mistakes, inconsistencies, edge-case failures, or breakdowns in an argument or model.",
+        "semantic_concepts": [
+          "error",
+          "inconsistency",
+          "edge case",
+          "breakdown",
+          "debugging"
+        ],
+        "semantic_relationships": [
+          "error -> creates -> inconsistency",
+          "edge case -> reveals -> breakdown",
+          "debugging -> repairs -> reasoning chain"
+        ]
+      },
+      {
+        "name": "Sanity-check reasoning",
+        "diagnostic_description": "Use this when a quick plausibility test, order-of-magnitude check, or common-sense boundary check can catch bad conclusions early.",
+        "semantic_concepts": [
+          "plausibility",
+          "boundary",
+          "common sense",
+          "estimate",
+          "sanity check"
+        ],
+        "semantic_relationships": [
+          "estimate -> checks -> plausibility",
+          "boundary -> constrains -> result",
+          "sanity check -> flags -> implausibility"
+        ]
+      },
+      {
+        "name": "Abstraction-level reasoning",
+        "diagnostic_description": "Use this when the challenge is choosing the right level of detail—too concrete obscures patterns, too abstract loses actionable structure.",
+        "semantic_concepts": [
+          "abstraction",
+          "detail",
+          "pattern",
+          "granularity",
+          "actionability"
+        ],
+        "semantic_relationships": [
+          "abstraction -> suppresses -> detail",
+          "detail -> supports -> actionability",
+          "granularity -> affects -> visible pattern"
+        ]
+      },
+      {
+        "name": "Decomposition reasoning",
+        "diagnostic_description": "Use this when a complex problem should be broken into subproblems, modules, or stages before reasoning proceeds.",
+        "semantic_concepts": [
+          "whole",
+          "subproblem",
+          "module",
+          "interface",
+          "dependency"
+        ],
+        "semantic_relationships": [
+          "whole -> decomposes_into -> subproblem",
+          "module -> connects_via -> interface",
+          "dependency -> orders -> subproblem"
+        ]
+      },
+      {
+        "name": "Priority-setting reasoning",
+        "diagnostic_description": "Use this when many issues are live but some matter more because of urgency, leverage, irreversibility, or bottleneck status.",
+        "semantic_concepts": [
+          "priority",
+          "urgency",
+          "leverage",
+          "bottleneck",
+          "irreversibility"
+        ],
+        "semantic_relationships": [
+          "urgency -> raises -> priority",
+          "bottleneck -> concentrates -> leverage",
+          "irreversibility -> justifies -> earlier attention"
+        ]
+      },
+      {
+        "name": "Tradeoff-of-methods reasoning",
+        "diagnostic_description": "Use this when candidate reasoning approaches differ in speed, rigor, interpretability, cost, robustness, or stakeholder acceptability.",
+        "semantic_concepts": [
+          "method",
+          "speed",
+          "rigor",
+          "interpretability",
+          "cost",
+          "robustness"
+        ],
+        "semantic_relationships": [
+          "method -> offers -> rigor",
+          "method -> incurs -> cost",
+          "tradeoff -> balances -> method qualities"
+        ]
+      },
+      {
+        "name": "Risk-of-reasoning reasoning",
+        "diagnostic_description": "Use this when the process itself can fail dangerously—for example by overfitting, premature closure, false precision, or missing rare catastrophic cases.",
+        "semantic_concepts": [
+          "premature closure",
+          "false precision",
+          "overfitting",
+          "catastrophic miss",
+          "process risk"
+        ],
+        "semantic_relationships": [
+          "premature closure -> excludes -> alternatives",
+          "false precision -> overstates -> certainty",
+          "process risk -> threatens -> decision quality"
+        ]
+      },
+      {
+        "name": "Stopping-rule reasoning",
+        "diagnostic_description": "Use this when the problem includes deciding when enough analysis has been done and further reasoning has diminishing returns.",
+        "semantic_concepts": [
+          "stopping rule",
+          "diminishing returns",
+          "deadline",
+          "sufficiency",
+          "analysis depth"
+        ],
+        "semantic_relationships": [
+          "diminishing returns -> supports -> stopping rule",
+          "deadline -> constrains -> analysis depth",
+          "sufficiency -> justifies -> decision"
+        ]
+      },
+      {
+        "name": "Review-loop reasoning",
+        "diagnostic_description": "Use this when high-quality work requires iterative cycles of draft, review, revision, and re-check rather than a single-pass answer.",
+        "semantic_concepts": [
+          "draft",
+          "review",
+          "revision",
+          "iteration",
+          "quality"
+        ],
+        "semantic_relationships": [
+          "review -> triggers -> revision",
+          "revision -> improves -> quality",
+          "iteration -> stabilizes -> output"
+        ]
+      },
+      {
+        "name": "Meta-communication reasoning",
+        "diagnostic_description": "Use this when you must explain not just the answer, but why this method was used, what its limits are, and how confident others should be in it.",
+        "semantic_concepts": [
+          "method explanation",
+          "confidence communication",
+          "limitation",
+          "audience trust",
+          "transparency"
+        ],
+        "semantic_relationships": [
+          "method explanation -> increases -> transparency",
+          "limitation -> bounds -> trust",
+          "confidence communication -> calibrates -> audience trust"
+        ]
+      },
+      {
+        "name": "Reflective integration reasoning",
+        "diagnostic_description": "Use this when multiple strands of analysis must be synthesized into one coherent view while preserving their tensions, uncertainties, and different evidential bases.",
+        "semantic_concepts": [
+          "synthesis",
+          "tension",
+          "uncertainty",
+          "evidential base",
+          "coherence"
+        ],
+        "semantic_relationships": [
+          "synthesis -> integrates -> evidential base",
+          "tension -> persists_within -> coherence",
+          "uncertainty -> qualifies -> synthesis"
+        ]
+      }
+    ]
+  }
+}
