@@ -6,63 +6,45 @@ Skills in this repository follow the [Agent Skills open standard](https://agents
 
 ## Install
 
-See [`docs/install.md`](docs/install.md) for the full {scope × agent} matrix, per-skill env-var overrides, and project-root detection. Quick starts below.
+Pick your agent. No clone, no build step, no configuration up front.
 
-**Any agent (recommended):**
+**Claude Code.** Send these as two separate prompts:
 
-```sh
-npx skills add martinatgit/dev-skills              # all detected agents
-npx skills add martinatgit/dev-skills --project    # force project scope
-npx skills add martinatgit/dev-skills -a claude-code -a codex   # specific agents
-```
-
-The [`skills` CLI](https://www.npmjs.com/package/skills) detects your installed agents and copies the skills into each one's skills directory.
-
-**Claude Code (native plugin marketplace):**
-
-```
+```text
 /plugin marketplace add martinatgit/dev-skills
-/plugin install dev-skills@martinatgit
+/plugin install dev-skills@dev-skills
 ```
 
-**Manual:**
+This installs every skill and the Claude subagents. Plugin skills are namespaced, for example `/dev-skills:improve-prompt`.
+
+**Codex and other agents.** Use the [skills CLI](https://github.com/vercel-labs/skills) (needs Node.js):
 
 ```sh
-git clone https://github.com/martinatgit/dev-skills.git
-# Pick the right destination for your agent and scope (see docs/install.md):
-cp -r dev-skills/skills/<skill-name> ~/.claude/skills/        # Claude Code, user scope
-cp -r dev-skills/skills/<skill-name> ~/.agents/skills/        # Codex / Cursor / Goose, user scope
-cp -r dev-skills/skills/<skill-name> .claude/skills/          # project scope (Claude Code)
-cp -r dev-skills/skills/<skill-name> .agents/skills/          # project scope (Codex / Cursor / Goose)
+npx skills add martinatgit/dev-skills -g -a codex --skill '*' --copy
 ```
 
-### Per-skill runtime configuration
+- Pick skills instead of all: `--skill coordinator update-todos`. Browse first with `npx skills add martinatgit/dev-skills --list`.
+- Install into the current project only: omit `-g`.
+- Other agents: change `-a codex` to your agent; `-a claude-code` installs standalone Claude skills without the plugin. Use one route per agent, or the skills appear twice.
 
-Skills follow a two-scope configuration pattern:
+While this repository is private, both routes need read access to it through your local git credentials.
 
-- **User scope** at `~/.config/<skill-name>/config.yaml` — for non-path tunables (limits, expiry, model tiers).
-- **Project scope** at `<project_root>/.<skill-name>/config.yaml` — for path-typed keys like `root_dir`. Path keys are project-only by design, so a user-installed skill never bleeds one project's writes into another.
+**First use.** Skills that write files (`developer-diary`, `update-todos`, `terminology`, `create-tutorial`, `coordinator`) ask once per project where to write and remember the answer. Nothing else needs setting up.
+
+**Update.**
 
 ```sh
-# Configure a skill for the current project
-python3 scripts/configure.py --scope project
+# Claude Code plugin
+claude plugin marketplace update dev-skills
+claude plugin update dev-skills@dev-skills
 
-# Set a one-off override
-DEVELOPER_DIARY_ROOT_DIR=/tmp/test-diary  # env var wins over both files
+# skills CLI (updates every skill in that scope, including other repositories' skills)
+npx skills update -g
 ```
 
-Full env-var table and the project-root detection rules are in [`docs/install.md`](docs/install.md).
+Start a fresh session afterwards.
 
-### Project conventions (one-line setup)
-
-Set one docs-folder convention for every skill in the project:
-
-```sh
-# Create <project_root>/.agents/dev-skills.yaml with docs_root: agent-docs
-python3 scripts/setup-conventions.py --non-interactive --docs-root agent-docs
-```
-
-See [`docs/install.md`](docs/install.md#shared-conventions) for the full schema and resolution rules.
+**Everything else** is in [docs/install.md](docs/install.md): installing from a local checkout, project scope, Codex subagents, a shared docs folder for every skill, per-skill configuration, verifying an install, and upgrading from older skill names.
 
 ## Skills in this repository
 
@@ -74,6 +56,7 @@ See [`docs/install.md`](docs/install.md#shared-conventions) for the full schema 
 | [`developer-diary`](skills/developer-diary/SKILL.md) | Persistent engineering knowledge across sessions. Reads the diary before design or implementation work, updates it after, and reviews it for structural repair. Invoke with `read`, `update`, or `review`. |
 | [`reason-through`](skills/reason-through/SKILL.md) | Multi-perspective reasoning framework. Dispatches up to 23 specialist reasoning agents in parallel and synthesises their outputs into one integrated answer with a falsifiable terminal claim. |
 | [`update-todos`](skills/update-todos/SKILL.md) | Captures deferred decisions, design inconsistencies, convention violations, missing tests, and open questions as atomic markdown notes in `doc/TODOs/` with full context. Invoke with `capture`, `clarify`, `list`, `resolve`, `review`, `maintenance`, `health`, or `import`. |
+| [`coordinator`](skills/coordinator/SKILL.md) | Drive a task list to completion through delegated sub-agents while staying accountable: briefs, evidence checks, decisions on the owner's behalf, and mission notes on disk that survive compactions and hand-offs. Configure per project with `scripts/configure.py` (workspace, models, project rules). |
 | [`terminology`](skills/terminology/SKILL.md) | Curates the project's shared technical vocabulary in a single glossary file (default `doc/terminology.md`). Invoke with `define` (or `/define-term <…>`), `get`, `review`, or `validate`. |
 | [`create-tutorial`](skills/create-tutorial/SKILL.md) | Generate a textbook-style technical tutorial for a software component. Invoke with `/create-tutorial <topic>`. Writes to `tutorials_dir` (project-only Pattern 2 key; falls through to `.agents/dev-skills.yaml`). |
 | [`chargebee`](skills/chargebee/SKILL.md) | Chargebee billing and subscription development guidance: Product Catalog 1.0/2.0, hosted checkout and Chargebee.js, payment intents (3DS/SCA), webhooks and event ordering, dunning, entitlements. Loads detailed references on demand. |
