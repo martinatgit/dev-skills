@@ -1,0 +1,40 @@
+{
+  "skill": "coordinator",
+  "prompts": [
+    {
+      "id": "coordinate-task-list",
+      "text": "Here are the eight tasks for this release. Coordinate them: delegate to sub-agents, check what comes back and tell me when it's all done.",
+      "expect_trigger": true
+    },
+    {
+      "id": "own-findings-list",
+      "text": "Own this list of 15 review findings. Triage them, get the real ones fixed by agents, and escalate only what you can't decide.",
+      "expect_trigger": true
+    },
+    {
+      "id": "casual-get-done-with-agents",
+      "text": "can you just get all of these done with agents? I'll be away for the afternoon",
+      "expect_trigger": true
+    },
+    {
+      "id": "resume-after-compaction",
+      "text": "Resume the coordinator for the auth-migration mission, the context was compacted.",
+      "expect_trigger": true
+    },
+    {
+      "id": "negative-parallel-search",
+      "text": "Search the codebase in parallel for every place we parse dates and list them.",
+      "expect_trigger": false
+    },
+    {
+      "id": "negative-execute-plan",
+      "text": "Execute the implementation plan in docs/plans/cache.md step by step.",
+      "expect_trigger": false
+    },
+    {
+      "id": "negative-multi-perspective-analysis",
+      "text": "Reason through whether we should move from REST to gRPC, from several angles.",
+      "expect_trigger": false
+    }
+  ]
+}
