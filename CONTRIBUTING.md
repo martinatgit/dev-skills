@@ -54,7 +54,7 @@ Partial coverage is fine for a first submission — reviewers will flag what's m
 
 ## Releasing a version
 
-The library has one version number: `metadata.version` in `.claude-plugin/marketplace.json`. Change it only with `scripts/bump-version.py`, which writes the number, commits that file alone and tags the commit `vX.Y.Z`:
+The library has one version number, held in two manifests that must agree: `metadata.version` in `.claude-plugin/marketplace.json` and `version` in `.claude-plugin/plugin.json`. Change it only with `scripts/bump-version.py`, which writes the number to both, commits those two files alone and tags the commit `vX.Y.Z`:
 
 ```sh
 python3 scripts/bump-version.py                  # show the current version
@@ -64,4 +64,4 @@ python3 scripts/bump-version.py patch --push     # also push the branch and the 
 python3 scripts/bump-version.py --check          # exit 1 unless the current version is tagged
 ```
 
-Other uncommitted work is left alone. The script refuses a version that is not higher than the current one, an existing tag, and a manifest with uncommitted changes.
+Other uncommitted work is left alone. The script refuses a version that is not higher than the current one, an existing tag, manifests that disagree, and a manifest with uncommitted changes.

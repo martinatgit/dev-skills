@@ -91,6 +91,30 @@ class BumpVersionTest(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD"), head)
         self.assertEqual(self.version(), "0.1.1")
 
+    def add_plugin_manifest(self, version):
+        plugin = self.manifest.with_name("plugin.json")
+        plugin.write_bytes(json.dumps({"name": "demo", "version": version}, indent=2).encode("utf-8"))
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "add plugin manifest")
+        return plugin
+
+    def test_plugin_manifest_is_bumped_in_the_same_commit(self):
+        plugin = self.add_plugin_manifest("0.1.1")
+        out = self.bump("minor")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(plugin.read_text(encoding="utf-8"))["version"], "0.2.0")
+        self.assertEqual(self.version(), "0.2.0")
+        changed = self.git("show", "--name-only", "--format=", "HEAD").split()
+        self.assertEqual(sorted(changed), [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json"])
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_disagreeing_manifests_are_refused(self):
+        self.add_plugin_manifest("0.1.0")
+        out = self.bump("patch")
+        self.assertEqual(out.returncode, 2)
+        self.assertIn("manifests disagree", out.stderr)
+        self.assertEqual(self.version(), "0.1.1")
+
     def test_check_reports_whether_the_version_is_tagged(self):
         self.assertEqual(self.bump("--check").returncode, 1)
         self.git("tag", "v0.1.1")

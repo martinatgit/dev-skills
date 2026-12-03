@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Bump the library's version: one number, one commit, one tag.
 
-The version lives in one place, `metadata.version` of
-`.claude-plugin/marketplace.json`. This script writes the new number there,
-commits that file alone as "chore: bump version to X.Y.Z", and tags the
-commit `vX.Y.Z`. Nothing is pushed unless you ask.
+The version is `metadata.version` of `.claude-plugin/marketplace.json`, and
+the same number is repeated as `version` in `.claude-plugin/plugin.json`.
+This script writes the new number to both, commits those files alone as
+"chore: bump version to X.Y.Z", and tags the commit `vX.Y.Z`. Nothing is
+pushed unless you ask.
 
 Usage:
     python3 scripts/bump-version.py                 # show the current version
@@ -17,9 +18,10 @@ Usage:
     python3 scripts/bump-version.py patch --no-tag  # commit without a tag
     python3 scripts/bump-version.py --check         # exit 1 unless tag v<version> exists
 
-Other uncommitted work is left alone: only the manifest is committed. The
-script refuses to run when the manifest itself has uncommitted changes, when
-the new version is not higher than the current one, or when the tag exists.
+Other uncommitted work is left alone: only the manifests are committed. The
+script refuses to run when a manifest has uncommitted changes, when the two
+manifests disagree, when the new version is not higher than the current one,
+or when the tag exists.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ import subprocess
 import sys
 
 MANIFEST = Path(".claude-plugin") / "marketplace.json"
+PLUGIN_MANIFEST = Path(".claude-plugin") / "plugin.json"  # optional; kept at the same version
 VERSION_LINE = re.compile(r'("version"\s*:\s*")(\d+\.\d+\.\d+)(")')
 PARTS = ("major", "minor", "patch")
 
@@ -56,6 +59,16 @@ def read_version(manifest: Path) -> str:
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version)):
         raise BumpError("the current version %r is not of the form X.Y.Z" % version)
     return version
+
+
+def read_plugin_version(plugin: Path) -> str | None:
+    """The plugin manifest's version, or None when the repository has no plugin manifest."""
+    if not plugin.is_file():
+        return None
+    try:
+        return str(json.loads(plugin.read_text(encoding="utf-8"))["version"])
+    except (json.JSONDecodeError, KeyError, TypeError) as err:
+        raise BumpError("%s has no readable version (%s)" % (plugin, err))
 
 
 def as_numbers(version: str) -> tuple[int, int, int]:
@@ -107,6 +120,13 @@ def main(argv: list[str] | None = None) -> int:
     manifest = root / MANIFEST
     try:
         current = read_version(manifest)
+        plugin = root / PLUGIN_MANIFEST
+        plugin_version = read_plugin_version(plugin)
+        if plugin_version is not None and plugin_version != current:
+            raise BumpError("the manifests disagree: %s says %s, %s says %s; make them equal by hand first"
+                            % (MANIFEST.as_posix(), current, PLUGIN_MANIFEST.as_posix(), plugin_version))
+        files = [MANIFEST] + ([PLUGIN_MANIFEST] if plugin_version is not None else [])
+        names = " and ".join(f.as_posix() for f in files)
         if args.check:
             if git(root, "tag", "--list", "v" + current).stdout.strip():
                 print("ok: version %s is tagged v%s" % (current, current))
@@ -120,14 +140,14 @@ def main(argv: list[str] | None = None) -> int:
 
         new = next_version(current, args.target)
         tag = "v" + new
-        if git(root, "status", "--porcelain", "--", str(MANIFEST)).stdout.strip():
-            raise BumpError("%s has uncommitted changes; commit or discard them first" % MANIFEST.as_posix())
+        if git(root, "status", "--porcelain", "--", *[str(f) for f in files]).stdout.strip():
+            raise BumpError("uncommitted changes in %s; commit or discard them first" % names)
         if not args.no_tag and git(root, "tag", "--list", tag).stdout.strip():
             raise BumpError("the tag %s already exists" % tag)
         branch = git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
 
-        steps = ["set the version in %s: %s -> %s" % (MANIFEST.as_posix(), current, new),
-                 "commit that file on %s: chore: bump version to %s" % (branch, new)]
+        steps = ["set the version in %s: %s -> %s" % (names, current, new),
+                 "commit only that on %s: chore: bump version to %s" % (branch, new)]
         if not args.no_tag:
             steps.append("create the tag %s" % tag)
         if args.push:
@@ -136,11 +156,14 @@ def main(argv: list[str] | None = None) -> int:
             print("would:\n  " + "\n  ".join(steps) + "\nnothing was changed")
             return 0
 
-        write_version(manifest, current, new)
+        originals = {f: (root / f).read_bytes() for f in files}
         try:
-            git(root, "commit", "-m", "chore: bump version to %s" % new, "--", str(MANIFEST))
+            for f in files:
+                write_version(root / f, current, new)
+            git(root, "commit", "-m", "chore: bump version to %s" % new, "--", *[str(f) for f in files])
         except BumpError:
-            write_version(manifest, new, current)  # leave the tree as it was
+            for f, content in originals.items():  # leave the tree as it was
+                (root / f).write_bytes(content)
             raise
         if not args.no_tag:
             git(root, "tag", "-a", tag, "-m", tag)
