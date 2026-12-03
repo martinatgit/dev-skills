@@ -99,4 +99,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Not yet licensed for distribution. This repository is currently private / in development — no LICENSE file has been added. Do not redistribute without the owner's permission. A license will be chosen before any public release.
+Released under the [MIT License](LICENSE).

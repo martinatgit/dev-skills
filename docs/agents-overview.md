@@ -1,6 +1,6 @@
 # Agents
 
-This folder ships dispatchable subagents paired with skills in `../skills/`. Each agent has two parallel files:
+The `agents/` folder ships dispatchable subagents paired with skills in `skills/`. Each agent has two parallel files:
 
 - `<name>.md` — Claude Code subagent (YAML frontmatter + Markdown body).
 - `<name>.toml` — Codex CLI subagent (TOML schema).
@@ -26,7 +26,7 @@ Agent name = `<paired-skill-name>` + `-agent`. No `-expert` suffix on either sid
 
 ## See also
 
-- [`docs/agents-guide.md`](../docs/agents-guide.md) — authoring conventions for agents.
-- [`docs/agents-portability-checklist.md`](../docs/agents-portability-checklist.md) — pre-PR checklist.
-- [`docs/install.md`](../docs/install.md) — install matrix per host.
+- [`agents-guide.md`](agents-guide.md) — authoring conventions for agents.
+- [`agents-portability-checklist.md`](agents-portability-checklist.md) — pre-PR checklist.
+- [`install.md`](install.md) — install matrix per host.
 - [`scripts/install-agents.py`](../scripts/install-agents.py) — host-detecting installer.

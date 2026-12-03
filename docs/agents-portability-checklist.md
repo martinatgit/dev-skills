@@ -57,6 +57,6 @@ Every agent in this repo passes every item. Walk this list before opening a PR.
 
 ## Documentation
 
-- [ ] Agent listed in `agents/README.md` table.
+- [ ] Agent listed in the `docs/agents-overview.md` table.
 - [ ] Agent listed in `README.md` "Agents in this repository" section.
 - [ ] Agent path added to `.claude-plugin/marketplace.json` `agents:` array.
