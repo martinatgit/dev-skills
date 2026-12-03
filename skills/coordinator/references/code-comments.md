@@ -1,7 +1,9 @@
-# Code comments: what builders write and reviewers check
+# Code comments: what authors write and reviewers check
 
 Read this when your brief has you write or change source code, or review such a change. It is enough to write
 compliant comments on its own. When your brief names a project comment guide, that guide wins where the two differ.
+The same lasting-facts rule holds for everything else you write in the project (commit messages, documents, file
+names): see `durable-writing.md`.
 
 The reader opens one file in an IDE, knows the language, and knows little about this project. They should get the
 point in seconds. **Length is a cost**: every sentence must carry information the reader would otherwise lose.

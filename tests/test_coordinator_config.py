@@ -79,6 +79,19 @@ class CoordinatorConfigTest(unittest.TestCase):
         self.write(self.root / ".coordinator" / "project-settings.md", "# Coordinator settings\n")
         self.assertEqual(self.run_script("resolve_config.py", "--check").returncode, 0)
 
+    def test_register_script_is_found_beside_the_skill_or_through_the_override(self):
+        found = self.run_script("resolve_config.py", "--register")
+        self.assertEqual(found.returncode, 0, found.stderr)
+        self.assertTrue(Path(found.stdout.strip()).is_file())
+        self.assertEqual(Path(found.stdout.strip()).name, "register.py")
+        self.write(self.root / ".coordinator" / "config.yaml", "workspace_dir: tmp/coordinator\n")
+        missing = {"COORDINATOR_REGISTER_SCRIPT": str(self.root / "nowhere" / "register.py")}
+        self.assertEqual(self.run_script("resolve_config.py", "--register", env=missing).returncode, 1)
+        check = self.run_script("resolve_config.py", "--check", env=missing)
+        self.assertEqual(check.returncode, 1)
+        self.assertIn("register script was not found", check.stderr)
+        self.assertEqual(self.run_script("resolve_config.py", "--check").returncode, 0)
+
     def test_repair_keeps_existing_values(self):
         self.write(self.root / ".coordinator" / "config.yaml",
                    "workspace_dir: notes/missions\nsubagent_model: opus\n")

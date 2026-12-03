@@ -379,6 +379,7 @@ Existing project config overrides a new shared convention. Neither setting `docs
 | `coordinator` | `COORDINATOR_WORKSPACE_DIR` | Override where mission folders live. |
 | `coordinator` | `COORDINATOR_SETTINGS_FILE` | Override the project settings file. |
 | `coordinator` | `COORDINATOR_SUBAGENT_MODEL` | Override the model passed to every sub-agent. |
+| `coordinator` | `COORDINATOR_REGISTER_SCRIPT` | Use a `register.py` elsewhere than the `register` skill beside the coordinator. |
 | `example-skill` | `EXAMPLE_SKILL_API_ENDPOINT` | (Reference only.) |
 | `example-skill` | `EXAMPLE_SKILL_PROJECT_ID` | (Reference only.) |
 | (shared) | `DEV_SKILLS_CONFIG_FILE` | Path to the shared conventions file (default `<proj>/.agents/dev-skills.yaml`). |
