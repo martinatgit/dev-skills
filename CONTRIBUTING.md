@@ -51,3 +51,17 @@ PRs are reviewed against:
 5. Does it avoid modifying state outside the skill's config directory?
 
 Partial coverage is fine for a first submission — reviewers will flag what's missing.
+
+## Releasing a version
+
+The library has one version number: `metadata.version` in `.claude-plugin/marketplace.json`. Change it only with `scripts/bump-version.py`, which writes the number, commits that file alone and tags the commit `vX.Y.Z`:
+
+```sh
+python3 scripts/bump-version.py                  # show the current version
+python3 scripts/bump-version.py patch            # or: minor, major, or an explicit X.Y.Z
+python3 scripts/bump-version.py minor --dry-run  # say what would happen, change nothing
+python3 scripts/bump-version.py patch --push     # also push the branch and the tag
+python3 scripts/bump-version.py --check          # exit 1 unless the current version is tagged
+```
+
+Other uncommitted work is left alone. The script refuses a version that is not higher than the current one, an existing tag, and a manifest with uncommitted changes.
