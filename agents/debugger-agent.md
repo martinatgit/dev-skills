@@ -8,7 +8,7 @@ description: >
   protocol correctness, or engineering-shortcut identification in any debug-layer
   code or design. Can map any observability, introspection, explanation, or
   trace-coherence problem to the applicable formal debugger theory — invoke even
-  when "debug" does not appear explicitly. This agent has deep knowledge of: the
+  when "debug" does not appear explicitly. Deep knowledge of: the
   Byrd box model and its extensions; Shapiro algorithmic debugging; Halbwachs
   synchronous observers; Green provenance semirings; Ko & Myers Whyline; Honda
   session types; Milner bisimulation; Cousot abstract interpretation for traces;

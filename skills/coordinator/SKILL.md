@@ -5,17 +5,16 @@ description: >-
   work, brief sub-agents, verify their evidence, decide on the owner's behalf,
   assemble the result, and keep mission notes on disk that survive
   compactions, pauses and hand-offs. Works for any content: code,
-  documentation, reports, business documents or a mix. Use whenever the user
-  hands over a task list, backlog, findings list, document set or multi-part
-  mission to be done through delegated agents, or says "coordinate",
-  "orchestrate", "own this task list", "delegate and assemble", "run this as
-  a mission", "resume the coordinator" or "pick up the mission", even if
-  phrased casually like "get all of these done with agents" or "have agents
-  write these documents". Also use when resuming such a mission after a break,
-  a hand-off or a compaction. Do not use for a single fan-out of parallel
-  searches, for executing one written implementation plan step by step, or
-  inside a sub-agent whose brief hands it a task list; for a multi-perspective
-  analysis of one question use `reason-through` instead.
+  documentation, business documents or a mix. Use whenever the user hands over
+  a task list, backlog, findings list, document set or multi-part mission to
+  be done through delegated agents, or says "coordinate", "orchestrate", "own
+  this task list", "run this as a mission", "resume the coordinator" or "pick
+  up the mission", even if phrased casually like "get all of these done with
+  agents". Also use when resuming such a mission after a break, a hand-off or
+  a compaction. Do not use for a single fan-out of parallel searches, for
+  executing one written implementation plan step by step, or inside a sub-
+  agent whose brief hands it a task list; for a multi-perspective analysis of
+  one question use `reason-through` instead.
 ---
 
 # Coordinator

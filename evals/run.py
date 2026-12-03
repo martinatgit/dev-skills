@@ -47,6 +47,44 @@ def check_frontmatter(skill_md: Path) -> list[str]:
                 f"{skill_md}: frontmatter contains non-spec key '{m.group(1)}' "
                 f"(spec allows only: {', '.join(sorted(allowed))})"
             )
+    problems.extend(check_description_limits(skill_md, frontmatter))
+    return problems
+
+
+MAX_DESCRIPTION_CHARS = 1024  # the Agent Skills limit; hosts that enforce it reject the whole plugin
+
+
+def description_text(frontmatter: str) -> str:
+    """The description as a host reads it: a plain or folded scalar joined into one line."""
+    match = re.search(r"^description:(.*?)(?=^[a-zA-Z_][\w-]*:|\Z)", frontmatter, re.MULTILINE | re.DOTALL)
+    if not match:
+        return ""
+    lines = [line.strip() for line in match.group(1).splitlines()]
+    return " ".join(line for line in lines if line and line not in (">", ">-", ">+", "|", "|-", "|+"))
+
+
+def check_description_limits(skill_md: Path, frontmatter: str) -> list[str]:
+    """Limits some hosts enforce on install even though others tolerate a breach."""
+    description = description_text(frontmatter)
+    problems = []
+    first = re.search(r"^description:[ \t]*(.*)$", frontmatter, re.MULTILINE)
+    inline = first.group(1).strip() if first else ""
+    if inline and inline[0] not in ">|\"'" and (": " in inline or " #" in inline or inline.endswith(":")):
+        problems.append(
+            f"{skill_md}: description is an unquoted one-line value containing ': ' or ' #', "
+            f"which is not valid YAML and makes strict hosts reject the plugin; "
+            f"write it as a folded block ('description: >-' with indented lines)"
+        )
+    if len(description) > MAX_DESCRIPTION_CHARS:
+        problems.append(
+            f"{skill_md}: description is {len(description)} characters "
+            f"(limit {MAX_DESCRIPTION_CHARS}); shorten it"
+        )
+    if "<" in description or ">" in description:
+        problems.append(
+            f"{skill_md}: description contains '<' or '>', which some hosts reject as markup; "
+            f"reword it (for example '/cmd followed by a topic' instead of '/cmd <topic>')"
+        )
     return problems
 
 

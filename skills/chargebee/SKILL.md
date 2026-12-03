@@ -1,6 +1,21 @@
 ---
 name: chargebee
-description: Chargebee billing and subscription development guidance for senior engineers. Use this skill whenever the user is working with Chargebee in any way - subscriptions, invoices, customers, item_prices, hosted checkout, Chargebee.js, payment intents (3DS/SCA), webhooks/events, dunning, taxes, entitlements/features, Product Catalog 1.0 or 2.0, MCP servers, or any official Chargebee SDK (Node, Python, PHP, Java, Go, Ruby, .NET, Laravel, Next.js). Triggers on the literal token "chargebee" (case-insensitive), URLs under chargebee.com or apidocs.chargebee.com, the base URL pattern "*.chargebee.com/api/v2", the header "chargebee-idempotency-key", event names like "subscription_created", "subscription_renewed", "payment_succeeded", "payment_failed", "customer_changed", and on tasks framed as "integrate billing", "set up subscription billing", "implement checkout", "handle 3DS or SCA", "process Chargebee webhooks", "fix failed payment retries / dunning", "build entitlements gate / feature flag from plan", "migrate Product Catalog 1.0 to 2.0", "configure metered/usage billing", "write a Chargebee tutorial / explainer / worked example", or "debug a Chargebee error". Provides concept identification, recommended implementation patterns, debugging playbooks, and worked examples. Loads detailed references on demand.
+description: >-
+  Chargebee billing and subscription development guidance for senior
+  engineers. Use this skill whenever the user is working with Chargebee in any
+  way: subscriptions, invoices, customers, item_prices, hosted checkout,
+  Chargebee.js, payment intents (3DS/SCA), webhooks/events, dunning, taxes,
+  entitlements/features, Product Catalog 1.0 or 2.0, MCP servers, or any
+  official Chargebee SDK. Triggers on the token "chargebee" (case-
+  insensitive), chargebee.com or apidocs.chargebee.com URLs, the header
+  "chargebee-idempotency-key", event names like "subscription_created" or
+  "payment_failed", and tasks framed as "integrate billing", "set up
+  subscription billing", "implement checkout", "handle 3DS or SCA", "process
+  Chargebee webhooks", "fix failed payment retries / dunning", "build an
+  entitlements gate", "migrate Product Catalog 1.0 to 2.0", "configure
+  metered/usage billing" or "debug a Chargebee error". Provides concept
+  identification, implementation patterns, debugging playbooks and worked
+  examples.
 ---
 
 # Chargebee Development Skill

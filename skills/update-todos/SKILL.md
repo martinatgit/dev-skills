@@ -1,6 +1,20 @@
 ---
 name: update-todos
-description: Captures every deferred decision, design inconsistency, convention violation, missing test, open question, unresolved ambiguity, or other action item that emerges during design or implementation work — atomically, with full rehydratable context so a future engineer can act on it without archaeology. Use whenever the user (or you) say "let's not action this now", "capture as a TODO", "file this for later", "we should look at this", "open question for the product owner", or notice a concern that derails the current task. Use this even if phrased casually like "remind me later" or "we'll come back to this". Always project-local: TODOs from one project never bleed into another, even when the skill itself is installed user-scope. Invoke with `capture`, `clarify`, `list`, `resolve`, `review`, `maintenance`, `health`, or `import`. Do not use for ephemeral session memory or for narrative/decision history — use `developer-diary` for the latter.
+description: >-
+  Captures every deferred decision, design inconsistency, convention
+  violation, missing test, open question, unresolved ambiguity, or other
+  action item that emerges during design or implementation work — atomically,
+  with full rehydratable context so a future engineer can act on it without
+  archaeology. Use whenever the user (or you) say "let's not action this now",
+  "capture as a TODO", "file this for later", "we should look at this", "open
+  question for the product owner", or notice a concern that derails the
+  current task. Use this even if phrased casually like "remind me later" or
+  "we'll come back to this". Always project-local: TODOs from one project
+  never bleed into another, even when the skill itself is installed user-
+  scope. Invoke with `capture`, `clarify`, `list`, `resolve`, `review`,
+  `maintenance`, `health`, or `import`. Do not use for ephemeral session
+  memory or for narrative/decision history — use `developer-diary` for the
+  latter.
 ---
 
 # update-todos

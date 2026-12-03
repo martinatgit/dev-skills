@@ -1,6 +1,20 @@
 ---
 name: terminology
-description: Curates a project's shared technical vocabulary in a single glossary file (default doc/terminology.md). Invoke with `define` to capture or update a term (triggered by /define-term <free-form term>), `get` to retrieve one or more terms in a paste-ready format, `review` to scan the glossary for drift, contradictions, semantic overlap, and easily-inferable entries, or `validate` to sanity-check standards-derived terms against their cited sources (degrades gracefully offline). Use whenever the user types /define-term, says "add a term to the glossary", "define X in this project", "what does X mean here", "fix the terminology", "the glossary is out of date", "review terminology for drift", or otherwise refers to project-specific vocabulary, naming, or definitions — even if phrased casually like "write down what we mean by X". Prefer this skill over ad-hoc edits to doc/terminology.md or to any file named glossary/vocabulary/terms; the skill enforces the table schema, prose framing, and de-duplication logic that hand-edits routinely break. Do not use for engineering decisions, design notes, or session handoff — that is `developer-diary`. Do not use for action items, deferred decisions, or TODOs — that is `update-todos`. Terminology is neither of those; it is the durable shared dictionary that makes both of those legible.
+description: >-
+  Curates a project's shared technical vocabulary in a single glossary file
+  (default doc/terminology.md). Invoke with `define` to capture or update a
+  term (also via /define-term), `get` to retrieve terms in a paste-ready
+  format, `review` to scan the glossary for drift, contradictions, overlap and
+  inferable entries, or `validate` to check standards-derived terms against
+  their cited sources. Use whenever the user types /define-term, says "add a
+  term to the glossary", "define X in this project", "what does X mean here",
+  "fix the terminology", "review terminology for drift", or otherwise refers
+  to project-specific vocabulary, naming or definitions, even if phrased
+  casually like "write down what we mean by X". Prefer this skill over ad-hoc
+  edits to doc/terminology.md or any glossary file: it enforces the table
+  schema and de-duplication that hand-edits break. Do not use for engineering
+  decisions or session handoff (use `developer-diary`) or for action items and
+  TODOs (use `update-todos`).
 ---
 
 # Terminology
