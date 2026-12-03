@@ -18,6 +18,7 @@
         "./skills/reason-through",
         "./skills/update-todos",
         "./skills/coordinator",
+        "./skills/register",
         "./skills/terminology",
         "./skills/create-tutorial",
         "./skills/chargebee",

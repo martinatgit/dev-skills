@@ -18,6 +18,10 @@ First match wins, per key:
 
 The coordinator does not read the shared `.agents/dev-skills.yaml` file: its workspace is scratch working memory, not documentation, so a project's `docs_root` must not move it.
 
+## The register script
+
+Not a key. The coordinator keeps its task list and its three lists with the `register` skill's script, found beside this skill at `../register/scripts/register.py`. Set the environment variable `COORDINATOR_REGISTER_SCRIPT` to use a copy elsewhere. `resolve_config.py --register` prints the path in use, and `--check` fails when no script is there.
+
 ## Keys
 
 | Key | Scope | Default | Purpose |
@@ -30,7 +34,7 @@ The coordinator does not read the shared `.agents/dev-skills.yaml` file: its wor
 | `subagent_model` | shareable | empty: host default | Model passed on every sub-agent launch, in the host's naming (for example `opus` on Claude Code). Never substituted. |
 | `analysis_skill` | shareable | `reason-through` | Skill the analyst runs. |
 | `design_review_skill` | shareable | `sanity-design-analysis` | Skill the design reviewer runs. |
-| `expert_reviewers` | shareable | `formal-methods-agent, type-theory-agent, srs-agent, petri-net-theory-agent, debugger-agent` | Comma-separated read-only expert agents. |
+| `expert_reviewers` | shareable | `formal-methods-agent, type-theory-agent, srs-agent, petri-net-theory-agent, debugger-agent` | Comma-separated read-only expert agents. For non-code work, name the domain experts installed on your host (legal, finance, editorial). |
 | `todo_skill` | shareable | `update-todos` | The project's TODO skill, which briefs forbid during a mission. |
 
 Values are single-line strings. `#` always starts a comment, so no value may contain it. Path values may use `~` and `$VAR`; the resolver expands both. Relative paths are relative to the project root.
@@ -76,6 +80,12 @@ Free Markdown for the rules that do not fit a key. Every heading is optional; th
 - Gate scope: every changed file under `src/`.
 - Comment-only change verifier: `node tools/verify-code-unchanged.mjs --base <base commit> <files>`.
 - Text that tests scan for: `src/debugger/views.ts` never names `ClauseDB` (write "clause store").
+
+## Documents
+- Style guide: `doc/style.md`. Templates: `doc/templates/`. Glossary: `doc/glossary.md`.
+- Sources of truth, in order: `doc/requirements/`, then `doc/overview.md`.
+- Ids the project defines, which documents may cite: requirement ids (`REQ-…`) and tracker tickets (`OPS-…`).
+- Files with one owner per mission: `doc/glossary.md`, `CHANGELOG.md`.
 
 ## Other rules
 - Never run two full test suites at once on the shared machine.
