@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "A collection of useful skills to incorporate LLMs and agentic AI into the development workflow.",
-    "version": "0.1.1"
+    "version": "0.2.0"
   },
   "plugins": [
     {
