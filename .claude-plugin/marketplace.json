@@ -10,7 +10,9 @@
   "plugins": [
     {
       "name": "dev-skills",
-      "source": ".",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
       "description": "A collection of useful skills to incorporate LLMs and agentic AI into the development workflow.",
       "skills": [
         "./skills/example-skill",

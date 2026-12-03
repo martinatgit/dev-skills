@@ -54,7 +54,7 @@ Partial coverage is fine for a first submission — reviewers will flag what's m
 
 ## Releasing a version
 
-The library has one version number, held in two manifests that must agree: `metadata.version` in `.claude-plugin/marketplace.json` and `version` in `.claude-plugin/plugin.json`. Change it only with `scripts/bump-version.py`, which writes the number to both, commits those two files alone and tags the commit `vX.Y.Z`:
+The library has one version number: `metadata.version` in `.claude-plugin/marketplace.json`. Change it only with `scripts/bump-version.py`, which writes the number, commits that file alone and tags the commit `vX.Y.Z`. If a `.claude-plugin/plugin.json` is ever added, the script keeps its `version` in step in the same commit:
 
 ```sh
 python3 scripts/bump-version.py                  # show the current version
