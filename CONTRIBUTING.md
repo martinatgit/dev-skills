@@ -54,7 +54,7 @@ Partial coverage is fine for a first submission — reviewers will flag what's m
 
 ## Releasing a version
 
-The library has one version number: `metadata.version` in `.claude-plugin/marketplace.json`. Change it only with `scripts/bump-version.py`, which writes the number, commits that file alone and tags the commit `vX.Y.Z`. If a `.claude-plugin/plugin.json` is ever added, the script keeps its `version` in step in the same commit:
+The library has one version number: `metadata.version` in `.claude-plugin/marketplace.json`. Change it only with `scripts/bump-version.py`, which writes the number, commits that file alone and tags the commit `vX.Y.Z`. There is deliberately no `.claude-plugin/plugin.json`: the marketplace entry defines the plugin (`"strict": false`), and `evals/run.py` fails if that shape changes, because the Claude app rejects the others:
 
 ```sh
 python3 scripts/bump-version.py                  # show the current version

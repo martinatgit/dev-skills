@@ -76,6 +76,34 @@ class RegistrationCheckTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("does-not-exist", result.stdout)
 
+    def _run_with_entry_change(self, change):
+        with tempfile.TemporaryDirectory() as td:
+            root = _skeleton(Path(td))
+            mp = root / ".claude-plugin" / "marketplace.json"
+            data = json.loads(mp.read_text(encoding="utf-8"))
+            change(data["plugins"][0], root)
+            mp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            return _run(root)
+
+    def test_detects_entry_that_is_not_strict_false(self):
+        for change in (lambda entry, root: entry.pop("strict"),
+                       lambda entry, root: entry.update(strict=True)):
+            result = self._run_with_entry_change(change)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('"strict": false', result.stdout)
+
+    def test_detects_source_other_than_dot_slash(self):
+        result = self._run_with_entry_change(lambda entry, root: entry.update(source="."))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('must be "./"', result.stdout)
+
+    def test_detects_a_plugin_manifest(self):
+        def add_manifest(entry, root):
+            (root / ".claude-plugin" / "plugin.json").write_text('{"name": "dev-skills"}', encoding="utf-8")
+        result = self._run_with_entry_change(add_manifest)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("plugin.json", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -92,10 +92,47 @@ def check_marketplace() -> list[str]:
     if not MARKETPLACE.exists():
         return [f"{MARKETPLACE}: missing"]
     try:
-        json.loads(MARKETPLACE.read_text(encoding="utf-8"))
+        data = json.loads(MARKETPLACE.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
         return [f"{MARKETPLACE}: invalid JSON ({e})"]
-    return []
+    return check_marketplace_shape(data)
+
+
+def check_marketplace_shape(data) -> list[str]:
+    """Keep the plugin entry in the one shape the Claude app's marketplace sync accepts.
+
+    The plugin folder is the repository root. A strict entry (the default), a
+    plugin.json, or the bare "." source made the app answer "1 plugin failed
+    validation" although Claude Code loaded the plugin: a strict entry has the
+    host treat the whole repository as the plugin. With "strict": false the
+    entry's own skill and agent lists are the entire definition.
+    """
+    problems: list[str] = []
+    plugins = data.get("plugins") if isinstance(data, dict) else None
+    if not isinstance(plugins, list) or not plugins:
+        return [f"{MARKETPLACE}: no 'plugins' list"]
+    for entry in plugins:
+        if not isinstance(entry, dict):
+            problems.append(f"{MARKETPLACE}: a plugins entry is not an object")
+            continue
+        name = entry.get("name", "?")
+        if entry.get("source") != "./":
+            problems.append(
+                f"{MARKETPLACE}: plugin '{name}' has source {entry.get('source')!r}; "
+                f"it must be \"./\" (the Claude app rejects other root forms)"
+            )
+        if entry.get("strict") is not False:
+            problems.append(
+                f"{MARKETPLACE}: plugin '{name}' must set \"strict\": false, so that hosts load "
+                f"only the listed skills and agents and do not scan the whole repository"
+            )
+    plugin_manifest = MARKETPLACE.parent / "plugin.json"
+    if plugin_manifest.exists():
+        problems.append(
+            f"{plugin_manifest}: remove it; with \"strict\": false the marketplace entry is the "
+            f"whole plugin definition, and the Claude app rejected the plugin while this file existed"
+        )
+    return problems
 
 
 def _readme_registered_skills() -> set[str]:
