@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -441,6 +442,49 @@ class RegisterTest(unittest.TestCase):
                      expect=["'mv' cannot be part of a batch"])
         self.refused("batch", "add title='unclosed", expect=["cannot be read", "quote"])
         self.refused("batch", stdin="\n", expect=["the batch is empty"])
+
+    # ------------------------------------------------------------ standard input encoding
+
+    def run_bytes(self, *args, data: bytes):
+        """Pipe raw bytes in while the interpreter's own choice for stdin is cp1252 (Windows)."""
+        env = dict(os.environ, PYTHONIOENCODING="cp1252")
+        env.pop("PYTHONUTF8", None)
+        return subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), str(self.file), *args],
+            input=data, capture_output=True, env=env, check=False)
+
+    def test_add_json_reads_standard_input_as_utf8(self):
+        title = "Grüße – café 日本語 Łódź \U0001F600"
+        self.ok("init")
+        data = json.dumps([{"title": title}], ensure_ascii=False).encode("utf-8")
+        out = self.run_bytes("add", "--json", data=data)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(self.items()[0]["title"], title)
+
+    def test_batch_reads_standard_input_as_utf8(self):
+        title = "Müller 日本 Łódź"
+        self.ok("init")
+        out = self.run_bytes("batch", data=('add title="%s"\n' % title).encode("utf-8"))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(self.items()[0]["title"], title)
+
+    def test_standard_input_may_start_with_a_byte_order_mark(self):
+        self.ok("init")
+        out = self.run_bytes("add", "--json", data=b'\xef\xbb\xbf[{"title": "caf\xc3\xa9"}]')
+        self.assertEqual(out.returncode, 0, out.stderr)
+        out = self.run_bytes("batch", data=b"\xef\xbb\xbfset 1 title=th\xc3\xa9\n")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(self.items()[0]["title"], "thé")
+
+    def test_standard_input_that_is_not_utf8_is_refused(self):
+        self.ok("init")
+        before = self.file.read_bytes()
+        for args in (("add", "--json"), ("batch",)):
+            out = self.run_bytes(*args, data=b'[{"title": "caf\xe9"}]')  # Latin-1, not UTF-8
+            self.assertEqual(out.returncode, 2, out.stderr)
+            self.assertIn(b"UTF-8", out.stderr)
+            self.assertNotIn(b"Traceback", out.stderr)
+            self.assertEqual(self.file.read_bytes(), before)
 
 
 if __name__ == "__main__":

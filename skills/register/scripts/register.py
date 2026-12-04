@@ -428,10 +428,27 @@ def cmd_init(args, path: Path) -> int:
     return 0
 
 
+def read_stdin() -> str:
+    """Standard input as text, read as UTF-8 whatever the system's own encoding is.
+
+    Left to itself, Python decodes piped input with the locale's encoding, which
+    on Windows is a legacy code page: UTF-8 text would be stored as mojibake. A
+    leading byte-order mark, as some shells add when piping, is dropped.
+    """
+    raw = getattr(sys.stdin, "buffer", None)
+    if raw is None:  # standard input was replaced by a text stream
+        return sys.stdin.read().lstrip("﻿")
+    try:
+        return raw.read().decode("utf-8-sig")
+    except UnicodeDecodeError as err:
+        raise RegisterError("standard input is not UTF-8 text (%s). Save or pipe it as UTF-8 "
+                            "and run the command again" % err)
+
+
 def read_new_items(args) -> list[dict]:
     if args.json:
         try:
-            data = json.loads(sys.stdin.read())
+            data = json.loads(read_stdin())
         except json.JSONDecodeError as err:
             raise RegisterError("standard input is not valid JSON (%s)" % err)
         data = data if isinstance(data, list) else [data]
@@ -639,7 +656,7 @@ def cmd_next(args, path: Path) -> int:
 
 def read_actions(args) -> list[tuple[str, list[str]]]:
     """The batch's actions as (text, words): from the arguments, else one per line of input."""
-    lines = args.actions or sys.stdin.read().splitlines()
+    lines = args.actions or read_stdin().splitlines()
     actions = []
     for line in lines:
         text = line.strip()
